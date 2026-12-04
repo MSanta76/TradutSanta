@@ -15,8 +15,12 @@ jobs:
         with:
           gradle-version: 8.9
       - name: Build debug APK
-        run: gradle assembleDebug --no-daemon
+        run: |
+          S=$(find . -name settings.gradle.kts | head -1)
+          echo "Progetto trovato in: $S"
+          cd "$(dirname "$S")"
+          gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: TradutSanta-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: "**/app-debug.apk"
